@@ -8,6 +8,8 @@ compatibility_flags = ["nodejs_compat"]
 # migration を持たないので `wrangler versions upload` (no-traffic) release が
 # CF error 10211/10061 を踏まない)。
 main = "./worker/index.ts"
+# *.workers.dev は zone の外で WAF が効かないので公開しない (env にも継承される)
+workers_dev = false
 assets = { directory = "./.output/public/", binding = "ASSETS" }
 
 # items-sync (マルチデバイス同期) worker への **service binding**。
